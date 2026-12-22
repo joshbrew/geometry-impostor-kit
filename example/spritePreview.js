@@ -12,7 +12,7 @@ export function createSpritePreview(scene) {
     fragmentSource:`precision highp float;
       varying vec2 localUv;varying vec3 planePoint;
       uniform vec3 light,eye,right,up,bakedDirection;uniform vec2 tile,grid;
-      uniform float extent,radius,parallax;
+      uniform float extent,radius,parallax,orthographic;
       uniform sampler2D impostorAlbedo,impostorDepth,impostorEmissive;
       ${IMPOSTOR_SAMPLE_GLSL}
       vec2 atlasUv(vec2 q){return (tile+q)/grid;}
@@ -25,7 +25,7 @@ export function createSpritePreview(scene) {
       void main(){
         vec2 sourceUv=localUv;
         if(parallax>.5){
-          vec3 ray=normalize(eye-planePoint);
+          vec3 ray=normalize(eye-planePoint*(1.-orthographic));
           vec2 offset=vec2(dot(ray,right),dot(ray,up))/(max(.15,dot(ray,bakedDirection))*extent*2.);
           float stepDepth=radius/12.;float hit=-2.*radius;
           for(int i=0;i<=24;i++){
@@ -46,7 +46,7 @@ export function createSpritePreview(scene) {
         float lit=.38+.62*max(0.,dot(normalize(impostorNormal(s)),light));
         vec3 color=texture2D(impostorAlbedo,uv).rgb*lit+texture2D(impostorEmissive,uv).rgb;
         gl_FragColor=vec4(color/s.a,1.);}`,
-  },{attributes:['position'],uniforms:['world','worldViewProjection','right','up','bakedDirection','tile','grid','extent','radius','parallax','light','eye'],
+  },{attributes:['position'],uniforms:['world','worldViewProjection','right','up','bakedDirection','tile','grid','extent','radius','parallax','orthographic','light','eye'],
     samplers:['impostorAlbedo','impostorNormals','impostorDepth','impostorEmissive']});
   material.backFaceCulling=false;
   return material;

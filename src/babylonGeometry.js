@@ -86,7 +86,10 @@ export async function readBabylonImpostorGeometry(meshes) {
   return {parts};
 }
 
-export function uploadGeometryImpostor(scene,{width,height,extent,albedo,normalMap,depthMap,emissiveMap,materialMap}) {
+export function uploadGeometryImpostor(scene,atlas,pageIndex=0) {
+  const page=atlas.bakePage?atlas.bakePage(pageIndex):pageIndex===0&&atlas.normalMap?atlas:atlas.pages?.[pageIndex];
+  if(!page?.normalMap)throw new RangeError('Invalid atlas page index');
+  const {width,height,albedo,normalMap,depthMap,emissiveMap,materialMap}=page;
   function upload(pixels) {
     const texture = RawTexture.CreateRGBATexture(pixels, width, height, scene, false, false, Constants.TEXTURE_BILINEAR_SAMPLINGMODE);
     texture.gammaSpace = false;
@@ -96,7 +99,7 @@ export function uploadGeometryImpostor(scene,{width,height,extent,albedo,normalM
   const layers=new Map(Object.entries({impostorAlbedo:albedo,impostorNormals:normalMap,
     impostorDepth:depthMap,impostorEmissive:emissiveMap,impostorMaterials:materialMap})
     .filter(([,pixels])=>pixels).map(([name,pixels])=>[name,upload(pixels)]));
-  return {extent, bind(material) {
+  return {extent:atlas.extent,width,height,pageIndex, bind(material) {
     for(const [name,texture] of layers)material.setTexture(name,texture);
   }, dispose() {for(const texture of layers.values())texture.dispose();}};
 }

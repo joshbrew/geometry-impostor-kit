@@ -34,14 +34,34 @@
   .sheet button{min-height:28px;padding:3px 9px;font-size:12px}
   .atlas-image{image-rendering:pixelated;display:block;width:100%;height:auto;cursor:pointer;background:repeating-conic-gradient(#222a2f 0% 25%,#1a2125 0% 50%) 0% 0% / 16px 16px}
   .atlas-image:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .tabs{display:flex;gap:8px;margin-bottom:22px;border-bottom:1px solid var(--line);padding-bottom:12px}.tabs button[aria-selected=true]{background:#c6e4b2;color:#192319;font-weight:650}
+  #bench-canvas{display:block;width:min(100%,1173px);height:auto;aspect-ratio:16/9;margin:auto;touch-action:none;background:#13181d;cursor:grab}
+  .bench-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}.bench-toolbar label{display:flex;align-items:center;gap:7px;color:var(--dim)}
+  .bench-toolbar input[type=number]{width:108px}.bench-toolbar input[type=checkbox]{accent-color:var(--accent)}
+  .bench-metrics{position:absolute;top:12px;left:12px;right:12px;width:max-content;max-width:calc(100% - 24px);display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 12px;background:#11181bed;border:1px solid var(--line);border-radius:6px;pointer-events:none;font-variant-numeric:tabular-nums;color:#dfe9e3}
+  .bench-metrics strong{color:var(--accent)}.bench-stage{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  #bench-status[data-error=true]{color:#ffb19d}#bench-status{color:var(--accent);min-height:1.5rem}
+  .bench-table{margin-top:20px;overflow:auto;border:1px solid var(--line);border-radius:6px}.bench-table table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+  .bench-table th,.bench-table td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line)}.bench-table th:first-child,.bench-table td:first-child{text-align:left}.bench-table th{background:#232d29;color:#dfe9e3}.bench-table tbody tr:nth-child(even){background:#191f23}
+  .bench-table tbody tr{cursor:pointer}.bench-table tbody tr.selected{background:#26372b}.bench-table th:first-child,.bench-table td:first-child{position:sticky;left:0;background:#1f2a25;max-width:300px;white-space:normal}.bench-table tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .bench-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;gap:12px;margin:12px 0 20px;font-variant-numeric:tabular-nums}.bench-details section{border:1px solid var(--line);padding:12px 16px;background:#191f23;border-radius:5px}.bench-details h3{font-size:13px;margin:0 0 12px;color:var(--accent)}.bench-details dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:0;font-size:13px}.bench-details dt{color:var(--dim)}.bench-details dd{margin:0;text-align:right;white-space:nowrap;color:var(--text)}.bench-note{font-size:12px;margin:5px 0 12px}
+  .bench-report-header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 14px}.bench-report-header p{margin:3px 0 0}.bench-report-section{margin:22px 0 30px}.bench-report-section h3{font-size:16px;margin:0 0 8px}.bench-report-section .bench-toolbar{margin:8px 0 12px}.bench-compare-table{overflow:auto;border:1px solid var(--line);border-radius:6px;scrollbar-color:#496052 #191f23}.bench-compare-table table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;font-variant-numeric:tabular-nums}.bench-compare-table th,.bench-compare-table td{padding:9px 12px;border-bottom:1px solid var(--line);border-right:1px solid #293236;text-align:right;white-space:nowrap}.bench-compare-table thead th{background:#232d29;color:#e3e9df;font-weight:650}.bench-compare-table thead th[scope=colgroup]{text-align:center;font-size:14px}.bench-compare-table th[scope=row],.bench-compare-table th[scope=rowgroup]{text-align:left;background:#1b2425;font-weight:550;position:sticky;left:0;z-index:1;color:#d2dbd5;min-width:180px;white-space:normal;vertical-align:top}.bench-compare-table th:first-child{position:sticky;left:0;z-index:2;text-align:left}.bench-compare-table tbody tr:nth-child(even) td{background:#151c20}.bench-compare-table tbody tr:last-child td,.bench-compare-table tbody tr:last-child th{border-bottom:0}.bench-compare-table .bench-value{background:transparent;color:#e8eee8;border:0;border-radius:3px;padding:0;min-height:0;width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;white-space:nowrap}.bench-value strong{font-size:13px;font-weight:600}.bench-value small{font-size:11px;color:var(--dim)}.bench-value .bench-good{color:#bde29e}.bench-value .bench-slow{color:#f3b29e}.bench-compare-table td[data-result=faster]{background:#1d3027}.bench-compare-table td[data-result=slower]{background:#302424}.bench-compare-table tbody tr:nth-child(even) td[data-result=faster]{background:#1a2923}.bench-compare-table tbody tr:nth-child(even) td[data-result=slower]{background:#2b2223}.bench-compare-table td.bench-unmeasured{color:#71817e;text-align:center}.bench-resolution-start th,.bench-resolution-start td{border-top:1px solid #547063}.bench-multiple-sheets .bench-sheet-dim{color:var(--accent)}.bench-sheet-dim{display:block;font-size:11px;color:var(--dim);margin-top:3px}#bench-resolution-matrix td,#bench-resolution-matrix th{padding:7px 9px}.bench-report-detail{margin:20px 0;border-top:1px solid var(--line);padding-top:14px}.bench-report-detail summary{font-size:15px;color:var(--accent);cursor:pointer;display:list-item;padding:10px 0}.bench-report-summary{font-size:13px;color:var(--dim)}.bench-report-control{display:flex;align-items:center;gap:8px;color:var(--dim)}.bench-report-control select{max-width:100%}
   @media(max-width:950px){.sheets{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:620px){.sheets{grid-template-columns:1fr}.view-label{font-size:11px;top:8px}.left{left:8px}.right{left:calc(50% + 8px)}}
 </style>
 <main>
+  <nav class="tabs" aria-label="Impostor kit workspace"><button id="generator-tab" aria-selected="true">Sprite generator</button><button id="benchmark-tab" aria-selected="false">WebGPU benchmark</button></nav>
+  <div id="generator-panel">
   <header>
     <div><h1>Geometry Impostor Kit</h1><p>Orbit a mesh and inspect the baked view selected for its sprite.</p></div>
     <div class="controls">
       <select id="views" aria-label="Orientation count">
+        <option value="1">1 single view</option>
+        <option value="6">6 cube faces</option>
+        <option value="4">4 isometric views · above</option>
+        <option value="dimetric4">4 game isometric views · 2:1</option>
+        <option value="isometric8">8 isometric corners</option>
+        <option value="isometric26">26 isometric cube views</option>
         <option value="8">8 turntable views</option>
         <option value="26" selected>26 surrounding views</option>
         <option value="62">62 detailed views</option>
@@ -49,7 +69,7 @@
         <option value="182">182 views · 18° steps</option>
         <option value="255">255 views · highest detail</option>
       </select>
-      <label class="resolution">Pixels per sprite <input id="size" type="number" min="8" max="256" step="1" value="48"></label>
+      <label class="resolution">Pixels per sprite <input id="size" type="number" min="8" max="4096" step="1" value="48"></label>
       <select id="sample" aria-label="Example geometry"></select>
       <button id="download-sample" hidden>Download example</button>
       <label class="file">Load model<input id="file" type="file" multiple accept=".glb,.gltf,.obj,.stl,.json,.bin,.mtl,.png,.jpg,.jpeg,.webp"></label>
@@ -63,8 +83,8 @@
   <div class="interaction"><span>Drag to orbit · Scroll to zoom · Drop a model and its texture files</span><div class="controls"><button id="first" disabled>Set first view</button><button id="reset-first" disabled>Reset orientation</button><button id="snap" disabled>Snap to baked view</button><label class="light">Light angle <input id="light" type="range" min="0" max="360" value="42"></label><label class="depth-preview" title="Orbit between baked views to compare depth parallax with a flat sprite"><input id="depth-preview" type="checkbox" disabled> Depth parallax</label></div></div>
   <section class="atlas">
     <header>
-      <div><h2>Sprite sheets</h2><p>Click a tile to jump to its baked view.</p><p id="status" role="status">Loading the example…</p></div>
-      <div class="exports"><select id="export-layout" aria-label="Export atlas layout"><option value="packed">Compact grid · 13 × 2</option><option value="angular">Angle grid · 8 × 4</option></select><button data-export="archive" disabled>Export ZIP</button><button data-export="manifest" disabled>Metadata JSON</button></div>
+      <div><h2>Sprite sheets</h2><p>Click a tile to jump to its baked view.</p><p id="status" role="status">Loading the example…</p><p id="sheet-limits"></p></div>
+      <div class="exports"><select id="export-layout" aria-label="Export atlas layout"><option value="packed">Compact grid · 13 × 2</option><option value="angular">Angle grid · 8 × 4</option></select><label class="resolution">Max sheet edge <input id="sheet-edge" type="number" min="8" max="16384" step="1" value="16384" aria-label="Maximum sheet edge in pixels"></label><label class="resolution">Pixel budget <select id="sheet-area" aria-label="Maximum sheet pixel count"><option value="4194304">4.2 MP</option><option value="16777216" selected>16.8 MP</option><option value="33554432">33.6 MP</option><option value="67108864">67.1 MP</option></select></label><select id="sheet-page" aria-label="Sheet page" hidden></select><button data-export="archive" disabled>Export ZIP</button><button data-export="manifest" disabled>Metadata JSON</button></div>
     </header>
     <div class="outputs" role="group" aria-label="Optional outputs">
       <label><input id="depth-output" type="checkbox" checked> Depth</label>
@@ -78,6 +98,41 @@
       <section class="sheet" id="emissive" hidden><h3>Emissive <button data-export="emissive" aria-label="Download emissive PNG" disabled>PNG</button></h3></section>
       <section class="sheet" id="materials" hidden><h3>Metallic / roughness <button data-export="materials" aria-label="Download metallic and roughness PNG" disabled>PNG</button></h3></section>
     </div>
+  </section>
+  </div>
+  <section id="benchmark-panel" hidden>
+    <header><div><h1>WebGPU benchmark</h1><p id="bench-adapter">Babylon.js WebGPU</p></div></header>
+    <div class="bench-toolbar">
+      <label>Model <select id="bench-model" data-bench-setting><option value="cube">Numbered cube</option><option value="generator">Generator model</option></select></label>
+      <label>Render <select id="bench-mode" data-bench-setting><option value="mesh">Thin-instance geometry</option><option value="sprites">GPU-lit billboards</option><option value="native">Babylon sprites (albedo)</option></select></label>
+      <label>Orientations <select id="bench-preset" data-bench-setting></select></label>
+      <label>Pixels / sprite <input id="bench-size" type="number" min="8" step="1" value="48" data-bench-setting></label>
+      <button id="bench-use-settings" data-bench-setting>Use generator settings</button>
+      <label>Render target <select id="bench-resolution" data-bench-setting><option value="960x540">960 × 540</option><option value="1280x720" selected>1280 × 720</option><option value="1920x1080">1920 × 1080</option></select></label>
+    </div>
+    <div class="bench-stage">
+      <canvas id="bench-canvas" aria-label="Orbit the rotating instance field"></canvas>
+      <div class="bench-metrics"><span><strong id="bench-live-count">3,000</strong> objects</span><span><strong id="bench-fps">—</strong> FPS</span><span><strong id="bench-cpu-ms">—</strong> CPU ms</span><span><strong id="bench-gpu-ms">Pending</strong> <span id="bench-gpu-label">GPU ms</span></span><span><strong id="bench-buffer-memory">—</strong> buffers</span><span><strong id="bench-texture-memory">—</strong> textures</span></div>
+    </div>
+    <div class="bench-toolbar"><label><input id="bench-orbit" type="checkbox" checked data-bench-setting> Auto orbit</label><label><input id="bench-spin" type="checkbox" checked data-bench-setting> Spin objects</label><label><input id="bench-two-sided" type="checkbox" data-bench-setting> Double-sided mesh</label><button id="bench-fit" data-bench-setting>Fit field</button><button id="bench-near" data-bench-setting>Inspect nearby</button><span id="bench-source-info"></span></div>
+    <p id="bench-atlas-info"></p><p id="bench-status" role="status">Open this tab to initialize WebGPU.</p>
+    <h2>Live load metrics</h2><div class="bench-details" id="bench-live-details"></div>
+    <p class="bench-note">Buffer bytes come from WebGPU buffer sizes. Texture bytes use allocated dimensions, format and layers. Active assets, all resident benchmark assets, and engine uniforms are shown separately. Browser heap is approximate and may be unavailable.</p>
+    <section class="atlas">
+      <header><div><h2>Performance comparison</h2><p>Geometry and GPU billboards use static instance buffers. Babylon's batched sprite renderer updates its instance stream on the CPU. The full sweep tests GPU billboards at 16, 64, and 256 px at every preset, plus two high-resolution multi-sheet cases and native sprites at the current settings.</p></div></header>
+      <div class="bench-toolbar"><label>Benchmark objects <input id="bench-count" type="number" min="1" max="250000" step="1" value="250000" data-bench-setting></label><button id="bench-compare" data-bench-setting>Compare current settings</button><button id="bench-full" data-bench-setting>Run full benchmark</button><label><input id="bench-native-sweep" type="checkbox" checked data-bench-setting> Sweep both sprite modes</label><button id="bench-cancel" disabled>Cancel</button></div>
+      <div class="bench-report-header"><div><h2>Benchmark results</h2><p id="bench-report-context" class="bench-report-summary"></p></div><div class="exports"><label class="bench-report-control">Results <select id="bench-report-source" aria-label="Benchmark results source"></select></label><button id="bench-csv" disabled>Export CSV</button></div></div>
+      <p id="bench-report-empty" class="bench-note" hidden>Run a benchmark to populate the comparison tables.</p>
+      <div id="bench-report-tables">
+        <section class="bench-report-section"><h3>Mode comparison</h3><div class="bench-toolbar"><label>Orientation <select id="bench-report-preset"></select></label><label>Tile resolution <select id="bench-report-size"></select></label></div><div class="bench-compare-table"><table id="bench-mode-comparison" aria-label="Side-by-side rendering mode comparison"></table></div></section>
+        <section class="bench-report-section"><h3>Resolution and orientation sweep</h3><div class="bench-toolbar"><label>Metric <select id="bench-report-metric"></select></label><label><input id="bench-report-all-sizes" type="checkbox"> All measured sizes</label><span id="bench-matrix-baseline" class="bench-report-summary"></span></div><p id="bench-matrix-empty" class="bench-note" hidden>No sprite settings measured yet.</p><div class="bench-compare-table"><table id="bench-resolution-matrix" aria-label="Performance by sprite preset and resolution"></table></div></section>
+        <section class="bench-report-section"><h3>High resolution and multi-sheet comparison</h3><p class="bench-note">Low and high resolutions for presets with high-resolution or multi-sheet cases.</p><p id="bench-sheet-empty" class="bench-note" hidden>No high-resolution or multi-sheet cases in this run.</p><div class="bench-compare-table"><table id="bench-sheet-comparison" aria-label="Low and high-resolution multi-sheet comparison"></table></div></section>
+      </div>
+      <details class="bench-report-detail" id="bench-all-results"><summary>All measurements</summary>
+      <div class="bench-table"><table><thead><tr><th>Mode / preset</th><th>Tile px</th><th>Export sheets / map</th><th>Draws</th><th>Triangles</th><th>GPU buffers</th><th>GPU textures</th><th>GPU active total</th><th>CPU backing</th><th>Buffer writes/frame</th><th>CPU total ms</th><th>CPU render ms</th><th>Submit ms</th><th>GPU ms</th><th>GPU p95 ms</th><th>Frame ms</th><th>FPS</th><th>Work speedup</th><th>Frame speedup</th></tr></thead><tbody id="bench-results"></tbody></table></div>
+      </details>
+      <h2 id="bench-case-title" style="margin-top:18px">Select a result for its detailed metrics</h2><div class="bench-details" id="bench-case-detail"></div>
+    </section>
   </section>
 </main>
 <script type="module" src="./example/viewer.js"></script>
