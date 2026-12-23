@@ -2,7 +2,14 @@
 
 Bake triangle geometry into multi-view sprite sheets with albedo, coverage, object-space normals, and optional depth, emissive, and metallic/roughness maps. The library has no runtime dependencies.
 
-[Demo](https://geometry-imposter-kit.netlify.app/)
+`npm i geometry-impostor-kit` or clone the repo and run it locally.
+
+[![npm version](https://img.shields.io/npm/v/geometry-impostor-kit.svg)](https://www.npmjs.com/package/geometry-impostor-kit)
+![license](https://img.shields.io/npm/l/geometry-impostor-kit)
+[![npm downloads](https://img.shields.io/npm/dt/geometry-impostor-kit.svg)](https://www.npmjs.com/package/geometry-impostor-kit)
+
+# Try it now, make exportable sprite sheets and run benchmarks:
+[Demo](https://geometry-impostor-kit.netlify.app/)
 
 <img width="1968" height="1672" alt="image" src="https://github.com/user-attachments/assets/f861155d-4f66-4c28-a4e0-7d2122c5cbc4" />
 
