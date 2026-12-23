@@ -1,7 +1,8 @@
 {
   "name": "geometry-impostor-kit",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
+  "license":"MIT",
   "description": "Bake relightable multi-view impostor atlases from triangle geometry.",
   "main": "./dist/geometry-impostor-kit.esm.js",
   "unpkg": "./dist/geometry-impostor-kit.js",
